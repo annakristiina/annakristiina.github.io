@@ -1,0 +1,38 @@
+/* Navigaatio */
+nav {
+    grid-area: nav;
+    display: flex;
+    justify-content: center;
+    padding: clamp(0.5rem, 2vw, 1.25rem);
+    font-size: 1.5rem;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    background-color: #e2b49a;
+}
+
+/* Navigaation keskittäminen */
+.navbar-collapse {
+    justify-content: center;
+}
+
+.navbar-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* Navigaatio-linkkien ulkoasu ja hover-animaatio */
+.nav-link {
+    display: inline-block;
+    text-decoration: none;
+    transition: color 0.25s ease, transform 0.25s ease;
+    color: #754C3A;
+    padding: clamp(0.6rem, 1.8vw, 1.25rem);
+}
+
+nav .nav-link:hover,
+nav .nav-link:focus-visible {
+    color: white;
+    transform: translateY(-5px);
+}
