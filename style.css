@@ -1,10 +1,10 @@
 /* Etusivun värit ja perusulkoasu. */
 :root {
   color-scheme: light;
-  --ink: lightpink;
+  --bg: lightpink;
   --green: #c9f36a;
   --green-dark: #98c932;
-  --white: black;
+  --text: black;
 }
 
 * {
@@ -20,8 +20,8 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  background: var(--ink);
-  color: var(--white);
+  background: var(--bg);
+  color: var(--text);
   font-family: "Segoe UI", Arial, sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -29,10 +29,11 @@ body {
 
 .site-header {
   position: absolute;
-  z-index: 1;
+  z-index: 10;
   top: 0;
   right: 0;
   left: 0;
+  pointer-events: auto;
 }
 
 .header-inner {
@@ -47,7 +48,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 11px;
-  color: var(--white);
+  color: var(--text);
   font-size: 1.02rem;
   font-weight: 750;
   letter-spacing: -0.02em;
@@ -75,7 +76,7 @@ body {
   gap: clamp(36px, 7vw, 90px);
   background:
     radial-gradient(ellipse at 79% 49%, rgb(99 135 70 / 17%), transparent 34%),
-    var(--ink);
+    var(--bg);
 }
 
 .hero-copy {
@@ -129,6 +130,42 @@ h1 {
   width: 100%;
   height: auto;
   object-fit: contain;
+}
+
+/* Navigaatio */
+nav {
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+    font-size: 1.5rem;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    background-color: var(--bg);
+}
+
+.navbar-collapse {
+    justify-content: center;
+}
+
+.navbar-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.nav-link {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--text);
+    padding: 0.6rem 1.25rem;
+    cursor: pointer;
+}
+
+nav .nav-link:hover,
+nav .nav-link:focus-visible {
+    color: var(--green-dark);
+    text-decoration: underline;
 }
 
 @media (max-width: 700px) {
