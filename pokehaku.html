@@ -56,15 +56,17 @@
                 <p id="kuva2"></p>
             </div>
 
-            <button id="kaannaPokemon" onclick="kaanna()" hidden>
-                Käännä pokemon
-            </button>
+            <div class="kaanto">
+                <button id="kaannaPokemon" onclick="kaanna()" hidden>
+                    Käännä pokemon
+                </button>
 
-            <div id="ominaisuudet" hidden>
-                <h3>Pokemon</h3>
-                <p id="korkeus"></p>
-                <p id="paino"></p>
-                <p id="kyky"></p>
+                <div id="ominaisuudet" hidden>
+                    <h3>Pokemon</h3>
+                    <p id="korkeus"></p>
+                    <p id="paino"></p>
+                    <p id="kyky"></p>
+                </div>
             </div>
         </section>
     </main>
@@ -94,7 +96,7 @@
 
         function pokekuva(obj) {
             haettuPokemon = obj;
-            
+
             let pokeurl = obj.sprites.front_default;
 
             document.getElementById("kuva2").innerHTML = "<img src=" + pokeurl + ">";
