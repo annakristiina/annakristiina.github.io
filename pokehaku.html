@@ -51,16 +51,29 @@
 
                 <input type="text" id="pokemonName" placeholder="Kirjoita pokemonin nimi">
                 <button onclick="poke()">Hae</button><br>
-                <button onclick="poke()">Käännä Pokemon</button><br>
 
                 <div id="nimi"><p>Kirjoita laatikkoon pokemonin nimi.</p></div>
                 <p id="kuva2"></p>
+            </div>
+
+            <button id="kaannaPokemon" onclick="kaanna()" hidden>
+                Käännä pokemon
+            </button>
+
+            <div id="ominaisuudet" hidden>
+                <h3>Pokemon</h3>
+                <p id="korkeus"></p>
+                <p id="paino"></p>
+                <p id="kyky"></p>
             </div>
         </section>
     </main>
 
     <script>
+        let haettuPokemon;
+
         function poke() {
+
             const pokeName = document.getElementById("pokemonName").value.toLowerCase();
 
             let name = document.getElementById("pokemonName").value;
@@ -80,11 +93,21 @@
         }
 
         function pokekuva(obj) {
+            haettuPokemon = obj;
+            
             let pokeurl = obj.sprites.front_default;
 
             document.getElementById("kuva2").innerHTML = "<img src=" + pokeurl + ">";
             document.getElementById("nimi").innerHTML = "<b>" + name + "</b>";
             document.getElementById("pokemonName").value = "";
+
+            document.getElementById("kaannaPokemon").hidden = false;
+        }
+
+        function kaanna() {
+            let pokeurl = haettuPokemon.sprites.back_default;
+
+            document.getElementById("kuva2").innerHTML = "<img src='" + pokeurl + "'>";
         }
 
     </script>
