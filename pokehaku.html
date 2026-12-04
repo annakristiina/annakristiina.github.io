@@ -52,6 +52,8 @@
                 <input type="text" id="pokemonName" placeholder="Kirjoita pokemonin nimi">
                 <button onclick="poke()">Hae</button><br>
 
+                <p id="vastaus"></p>
+
                 <div id="nimi"><p>Kirjoita laatikkoon pokemonin nimi.</p></div>
                 <p id="kuva2"></p>
             </div>
@@ -62,7 +64,6 @@
                 </button>
 
                 <div id="ominaisuudet" hidden>
-                    <h3>Pokemon</h3>
                     <p id="korkeus"></p>
                     <p id="paino"></p>
                     <p id="kyky"></p>
@@ -76,12 +77,17 @@
 
         function poke() {
 
+            document.getElementById("vastaus").innerHTML = "";
+
             const pokeName = document.getElementById("pokemonName").value.toLowerCase();
 
             let name = document.getElementById("pokemonName").value;
 
             fetch(`https://pokeapi.co/api/v2/pokemon/${pokeName}`)
                 .then(function (response) {
+                    if (!response.ok) {
+                        throw new error("Pokemonia ei löytynyt");
+                    }
                 return response.json();
             })
 
@@ -90,7 +96,7 @@
             })
 
             .catch(function (error) {
-                document.getElementById("vastaus").innerHTML = "<p>Tietoa ei pystytä hakemaan</p>";
+                document.getElementById("vastaus").innerHTML = "<p>Pokemonia ei löytynyt.</p>";
             })
         }
 
@@ -99,17 +105,28 @@
 
             let pokeurl = obj.sprites.front_default;
 
-            document.getElementById("kuva2").innerHTML = "<img src=" + pokeurl + ">";
-            document.getElementById("nimi").innerHTML = "<b>" + name + "</b>";
+            document.getElementById("kuva2").innerHTML = "<img src='" + pokeurl + "''>";
+            document.getElementById("nimi").innerHTML = "<b>" + haettuPokemon.name + "</b>";
             document.getElementById("pokemonName").value = "";
 
             document.getElementById("kaannaPokemon").hidden = false;
+
+            document.getElementById("ominaisuudet").hidden = true;
+
         }
 
         function kaanna() {
             let pokeurl = haettuPokemon.sprites.back_default;
 
             document.getElementById("kuva2").innerHTML = "<img src='" + pokeurl + "'>";
+
+            document.getElementById("korkeus").innerHTML = "Korkeus: " + haettuPokemon.height / 10 + " m";
+
+            document.getElementById("paino").innerHTML = "Paino: " + haettuPokemon.weight / 10 + " kg";
+
+            document.getElementById("kyky").innerHTML = "Kyky: " + haettuPokemon.abilities[0].ability.name;
+
+            document.getElementById("ominaisuudet").hidden = false;
         }
 
     </script>
