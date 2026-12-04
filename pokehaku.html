@@ -52,7 +52,7 @@
                 <input type="text" id="pokemonName" placeholder="Kirjoita pokemonin nimi">
                 <button onclick="poke()">Hae</button><br>
 
-                <div id="nimi">Kirjoita laatikkoon pokemonin nimi</div>
+                <div id="nimi"><p>Kirjoita laatikkoon pokemonin nimi.</p></div>
                 <p id="kuva2"></p>
             </div>
         </section>
@@ -63,6 +63,19 @@
             const pokeName = document.getElementById("pokemonName").value.toLowerCase();
 
             let name = document.getElementById("pokemonName").value;
+
+            fetch(`https://pokeapi.co/api/v2/pokemon/${pokeName}`)
+                .then(function (response) {
+                return response.json();
+            })
+
+            .then (function (responseJson) {
+                pokekuva(responseJson);
+            })
+
+            .catch(function (error) {
+                document.getElementById("vastaus").innerHTML = "<p>Tietoa ei pystytä hakemaan</p>";
+            })
         }
 
         function pokekuva(obj) {
@@ -73,18 +86,6 @@
             document.getElementById("pokemonName").value = "";
         }
 
-        fetch(`https://pokeapi.co/api/v2/pokemon/${pokeName}`)
-        .then(function (response) {
-            return response.json();
-        })
-
-        .then (function (responseJson) {
-            pokekuva(responseJson);
-        })
-
-        .catch(function (error) {
-            document.getElementById("vastaus").innerHTML = "<p>Tietoa ei pystytä hakemaan</p>";
-        })
     </script>
 </body>
 </html>
