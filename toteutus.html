@@ -50,6 +50,7 @@
   </main>
 
   <script>
+    // Tietojen tulostaminen sivulle
     function kerro(obj) {
         let tiedot = "<h2><b>" + obj.otsikko + "</b></h2><br>" +
 
@@ -69,6 +70,7 @@
       document.querySelector("#home-title").textContent = "Tietoja ei voitu ladata.";
     }
 
+    // Tietojen hakeminen
     fetch("toteutus.json")
       .then(function(response) {
         if (!response.ok) {

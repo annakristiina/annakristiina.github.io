@@ -14,7 +14,7 @@
   <header class="site-header">
     <div class="header-inner">
         
-                    <!-- Hampurilaisvalikko -->
+        <!-- Hampurilaisvalikko -->
         <nav class="navbar navbar-expand-sm">
                 <button aria-label="hampurilaisvalikko" class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#collapsibleNavbar">
@@ -40,9 +40,10 @@
     </div>
   </header>
 
-    <main id="etusivu">
+    <main>
 
         <section>
+            <!-- Pokemon-haku -->
             <div class="haku">
                 <h2>Pokemon-haku</h2>
 
@@ -55,6 +56,7 @@
                 <p id="kuva2"></p>
             </div>
 
+            <!-- Pokemonin kääntäminen ja Pokemonin ominaisuudet -->
             <div class="kaanto">
                 <button id="kaannaPokemon" onclick="kaanna()" hidden>
                     Käännä pokemon
@@ -70,6 +72,7 @@
     </main>
 
     <script>
+        // Pokemonin hakeminen PokeAPIsta
         let haettuPokemon;
 
         function poke() {
@@ -97,6 +100,7 @@
             })
         }
 
+        // Pokemonin kuvan hakeminen
         function pokekuva(obj) {
             haettuPokemon = obj;
 
@@ -112,6 +116,7 @@
 
         }
 
+        // Pokemonin kääntäminen ja sen ominaisuuksien tulostaminen sivulle
         function kaanna() {
             let pokeurl = haettuPokemon.sprites.back_default;
 

@@ -14,7 +14,7 @@
   <header class="site-header">
     <div class="header-inner">
         
-                    <!-- Hampurilaisvalikko -->
+        <!-- Hampurilaisvalikko -->
         <nav class="navbar navbar-expand-sm">
                 <button aria-label="hampurilaisvalikko" class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#collapsibleNavbar">
@@ -40,6 +40,7 @@
     </div>
   </header>
 
+    <!-- Säätiedot -->
     <main class = "saatiedot">
         <h1>Sää Helsingissä</h1>
 
@@ -57,6 +58,7 @@
   </main>
 
   <script>
+    //Säätietojen hakeminen Open Weather -palvelusta
     const url = "https://api.openweathermap.org/data/2.5/weather?id=658225&appid=665ecd56dfc08dbb50feb8b8f5034e28&lang=fi&units=metric"
 
     fetch(url)
@@ -71,7 +73,8 @@
             document.getElementById("tuuli").textContent =
                 data.wind.speed + " m/s";
         })
-
+    
+    // Nykyisen ajan hakeminen ja päivittyminen
     let nyt = new Date();
 
     let aika = nyt.toLocaleString("fi-FI");
