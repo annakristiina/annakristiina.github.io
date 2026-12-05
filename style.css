@@ -168,6 +168,7 @@ nav .nav-link:focus-visible {
     text-decoration: underline;
 }
 
+/* Pokemon-hakupalkki + painike */
 .haku {
     display: flex;
     flex-direction: column;
@@ -193,10 +194,12 @@ nav .nav-link:focus-visible {
     text-align: center;
 }
 
+/* Pokemonin kuva */
 #kuva2 {
     margin: 0;
 }
 
+/* Pokemonin kääntö-painike */
 .kaanto {
     display: flex;
     flex-direction: column;
@@ -206,6 +209,7 @@ nav .nav-link:focus-visible {
     width: 100%;
 }
 
+/* Säätietojen sijoittuminen sivun keskelle */
 .saatiedot {
     justify-items: center;
     margin-top: 150px;
