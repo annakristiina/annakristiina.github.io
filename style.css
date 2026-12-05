@@ -1,7 +1,7 @@
 /* Etusivun värit ja perusulkoasu. */
 :root {
   color-scheme: light;
-  --bg: lightpink;
+  --bg: lightpink; 
   --green: #c9f36a;
   --green-dark: #98c932;
   --text: black;
