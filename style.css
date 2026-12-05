@@ -1,9 +1,8 @@
 /* Etusivun värit ja perusulkoasu. */
 :root {
   color-scheme: light;
-  --bg: lightpink; 
-  --green: #c9f36a;
-  --green-dark: #98c932;
+  --bg: #FFC5D3; 
+  --white: --white;
   --text: black;
 }
 
@@ -44,29 +43,6 @@ body {
   align-items: center;
 }
 
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  color: var(--text);
-  font-size: 1.02rem;
-  font-weight: 750;
-  letter-spacing: -0.02em;
-  text-decoration: none;
-}
-
-.brand-mark {
-  display: grid;
-  width: 35px;
-  height: 35px;
-  border: 1px solid rgb(255 255 255 / 28%);
-  border-radius: 11px;
-  color: var(--green);
-  font-family: Consolas, monospace;
-  font-size: 0.9rem;
-  place-items: center;
-}
-
 .hero {
   display: grid;
   min-height: 100vh;
@@ -88,7 +64,7 @@ body {
   margin: 0 0 22px;
   align-items: center;
   gap: 10px;
-  color: var(--green-dark);
+  color: var(--text);
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.15em;
@@ -100,7 +76,7 @@ body {
   height: 8px;
   flex: 0 0 auto;
   border-radius: 50%;
-  background: var(--green);
+  background: var(--white);
   box-shadow: 0 0 14px rgb(201 243 106 / 65%);
 }
 
@@ -164,7 +140,6 @@ nav {
 
 nav .nav-link:hover,
 nav .nav-link:focus-visible {
-    color: var(--green-dark);
     text-decoration: underline;
 }
 
