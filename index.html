@@ -14,7 +14,7 @@
   <header class="site-header">
     <div class="header-inner">
 
-                    <!-- Hampurilaisvalikko -->
+        <!-- Hampurilaisvalikko -->
         <nav class="navbar navbar-expand-sm">
                 <button aria-label="hampurilaisvalikko" class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#collapsibleNavbar">
@@ -50,7 +50,7 @@
   </main>
 
   <script>
-    // Näyttää etusivulla tietue.json-tiedostosta haetut otsikon ja kuvauksen.
+    // Näyttää etusivulla tietue.json-tiedostosta haetut otsikon ja kuvauksen
     function kerro(obj) {
         let tiedot = "<h1>" + obj.otsikko + "</h1><br>" + obj.kuvaus + "<br><hr>" +
 
@@ -71,7 +71,7 @@
         document.getElementById("json-sisalto").innerHTML = tiedot;
     }
 
-    // Näyttää selkeän virheilmoituksen, jos JSON-tietoja ei saada ladattua.
+    // Näyttää virheilmoituksen, jos JSON-tietoja ei saada ladattua
     function naytaVirhe(error) {
       console.error(error);
       document.querySelector("#home-title").textContent = "Tietoja ei voitu ladata.";

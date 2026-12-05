@@ -206,24 +206,9 @@ nav .nav-link:focus-visible {
     width: 100%;
 }
 
-main {
-    width: 90%;
-    max-width: 800px;
-    margin: 0 auto;
-    margin-top: 80px;
-    padding: 30px 20px;
-}
-
-.saatiedot h1 {
-    margin-bottom: 5px;
-}
-
-.saatiedot h2 {
-    margin-bottom: 5px;
-}
-
-p {
-    font-size: 18px;
+.saatiedot {
+    justify-items: center;
+    margin-top: 150px;
 }
 
 @media (max-width: 700px) {
